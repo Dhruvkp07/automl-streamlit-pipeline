@@ -4,6 +4,7 @@ import os
 import pickle
 
 from flaml import AutoML
+from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import train_test_split
 from ydata_profiling import ProfileReport
 
@@ -133,6 +134,15 @@ if choice == "Modelling":
 
         st.subheader("Best Validation Loss")
         st.write(automl.best_loss)
+
+        st.subheader("Held-out Test Performance")
+        test_predictions = automl.predict(X_test)
+        test_mae = mean_absolute_error(y_test, test_predictions)
+        st.metric("Mean absolute error (MAE)", f"{test_mae:.4g}")
+        st.caption(
+            f"Average absolute prediction error in target units across {len(y_test)} test rows. "
+            "Lower is better."
+        )
 
 # --------------------------------------------------
 # DOWNLOAD
